@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import axios from 'axios'
+import api from '../api'
 import { Calendar, BookOpen, ArrowRight } from 'lucide-react'
 
 const fallbackPosts = [
@@ -54,7 +54,7 @@ export default function Blog() {
   const [active, setActive] = useState('All')
 
   useEffect(() => {
-    axios.get('/api/blog').then(r => { if (r.data?.length) setPosts(r.data) }).catch(() => {})
+    api.get('/api/blog').then(r => { if (r.data?.length) setPosts(r.data) }).catch(() => {})
   }, [])
 
   const filtered = active === 'All' ? posts : posts.filter(p => p.category === active)

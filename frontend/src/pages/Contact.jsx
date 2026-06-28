@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import axios from 'axios'
+import api from '../api'
 import toast from 'react-hot-toast'
 import { Mail, Phone, MapPin, Clock, Send, User, MessageSquare, Loader2, FileText } from 'lucide-react'
 
@@ -13,7 +13,7 @@ export default function Contact() {
     e.preventDefault()
     setLoading(true)
     try {
-      await axios.post('/api/contact', form)
+      await api.post('/api/appointment', form)
       toast.success('Message sent! We\'ll respond within 24 hours.')
       setForm({ name: '', email: '', phone: '', subject: '', message: '' })
     } catch {

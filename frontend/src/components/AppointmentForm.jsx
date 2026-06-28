@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import axios from 'axios'
+import api from '../api'
 import toast from 'react-hot-toast'
 import { Calendar, User, Mail, Phone, MessageSquare, Stethoscope, Send, Loader2 } from 'lucide-react'
 
@@ -18,7 +18,7 @@ export default function AppointmentForm({ compact = false }) {
     e.preventDefault()
     setLoading(true)
     try {
-      await axios.post('/api/appointment', {
+      await api.post('/api/appointment', {
         firstName: form.firstName, lastName: form.lastName,
         email: form.email, phone: form.phone,
         department: form.department, message: form.message,

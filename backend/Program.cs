@@ -21,9 +21,11 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontend", policy =>
     {
         policy.WithOrigins(
-                "http://localhost:5173",   // Vite dev
-                "http://localhost:3000",
-                "https://drpratikbhagat.com") // production domain
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://drpratikbhagat.com",
+    "https://pratikbhagatclinic.netlify.app",
+    "https://*.netlify.app") // production domain
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

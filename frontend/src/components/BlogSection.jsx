@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import axios from 'axios'
+import api from '../api'
 import { Calendar, ArrowRight, BookOpen } from 'lucide-react'
 
 const fallbackPosts = [
@@ -31,7 +31,7 @@ export default function BlogSection() {
   const [posts, setPosts] = useState(fallbackPosts)
 
   useEffect(() => {
-    axios.get('/api/blog').then(r => { if (r.data?.length) setPosts(r.data.slice(0, 3)) }).catch(() => {})
+    api.get('/api/blog').then(r => { if (r.data?.length) setPosts(r.data.slice(0, 3)) }).catch(() => {})
   }, [])
 
   return (
