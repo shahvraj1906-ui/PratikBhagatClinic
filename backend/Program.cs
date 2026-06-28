@@ -31,6 +31,8 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.WebHost.UseUrls($"http://0.0.0.0:{Environment.GetEnvironmentVariable("PORT") ?? "8080"}");
+
 var app = builder.Build();
 
 // Auto-migrate on startup
